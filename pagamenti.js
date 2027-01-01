@@ -1,24 +1,30 @@
-// UNICO PUNTO DA COMPILARE per quota e pagamenti online.
-// I collegamenti si creano nell'account PayPal dell'associazione:
+// UNICO PUNTO DA COMPILARE per quota e pagamenti.
+// I collegamenti si creano nell'account Stripe dell'associazione (Payment Links);
+// gli incassi arrivano sul conto Credit Agricole.
 // - singolo:    link di pagamento da 20 euro
-// - ricorrente: piano di abbonamento da 20 euro, una volta all'anno
-// - donazione:  pulsante Donazione, importo libero
-// Finche' un collegamento e' vuoto, il suo pulsante resta spento.
+// - ricorrente: link di pagamento da 20 euro, ricorrente ogni anno
+// - donazione:  link di pagamento con importo scelto da chi dona
+// - gestione:   link del portale clienti, per disdire il rinnovo
+// - iban:       IBAN attuale del conto, controllato sull'estratto conto
+// Finche' un valore e' vuoto, il pulsante o la riga corrispondente resta spento.
 const PAGAMENTI = {
   quota: 20,
   singolo: '',
   ricorrente: '',
-  donazione: ''
+  donazione: '',
+  gestione: '',
+  iban: ''
 };
 
 document.querySelectorAll('[data-quota]').forEach(e => { e.textContent = `${PAGAMENTI.quota} €`; });
 document.querySelectorAll('[data-paga]').forEach(a => {
-  const url = PAGAMENTI[a.dataset.paga];
-  if (/^https:\/\/www\.paypal\.com\//.test(url)) {
-    a.href = url;
+  if (/^https:\/\/(buy|donate|billing)\.stripe\.com\//.test(PAGAMENTI[a.dataset.paga])) {
+    a.href = PAGAMENTI[a.dataset.paga];
     a.rel = 'noopener noreferrer';
     a.removeAttribute('aria-disabled');
   }
 });
-if (PAGAMENTI.singolo && PAGAMENTI.ricorrente && PAGAMENTI.donazione)
-  document.querySelectorAll('.attesa').forEach(e => e.remove());
+if (PAGAMENTI.iban) document.querySelectorAll('[data-iban]').forEach(e => {
+  e.textContent = PAGAMENTI.iban.replace(/\s/g, '').replace(/(.{4})(?=.)/g, '$1 ');
+});
+if (Object.values(PAGAMENTI).every(Boolean)) document.querySelectorAll('.attesa').forEach(e => e.remove());

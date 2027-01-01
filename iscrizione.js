@@ -64,12 +64,14 @@ form.addEventListener('submit', e => {
     ['Pubblicazione di foto e video sul sito, sui social e sui materiali stampati dell’associazione', scelta('immagini')]
   ]);
   $('oggi').textContent = new Date().toLocaleDateString('it-IT');
-  const ricorrente = quota.includes('rinnovo'), online = quota.startsWith('PayPal');
+  const ricorrente = quota.includes('rinnovo'), online = quota.startsWith('con carta');
   $('paga-singolo').hidden = !online || ricorrente;
   $('paga-ricorrente').hidden = !ricorrente;
-  if ($('attesa-paga')) $('attesa-paga').hidden = !online;
-  $('passo-quota').textContent = ricorrente ? 'Attiva il rinnovo automatico della quota su PayPal. Puoi disdirlo quando vuoi.'
-    : online ? 'Paga la quota su PayPal.' : 'Porta la quota in contanti a un nostro banchetto.';
+  if ($('attesa-paga')) $('attesa-paga').hidden = false;
+  $('passo-quota').textContent = ricorrente ? 'Attiva il rinnovo automatico della quota con la tua carta. Puoi disdirlo quando vuoi.'
+    : 'Paga la quota con la tua carta.';
+  $('passo-quota').hidden = !online;
+  $('passo-bonifico').hidden = online;
   $('compila').hidden = true;
   $('pronta').hidden = false;
   scrollTo(0, 0);

@@ -42,14 +42,14 @@
     <h2>La quota</h2>
     <fieldset class="scelta colonna">
       <legend>Come vuoi versare <span data-quota>20 €</span> per il 2027?</legend>
-      <label><input type="radio" name="quota" value="PayPal, una volta" required> Online con PayPal, una volta</label>
-      <label><input type="radio" name="quota" value="PayPal, rinnovo automatico annuale"> Online con PayPal, con rinnovo automatico ogni anno</label>
-      <label><input type="radio" name="quota" value="contanti"> In contanti, a un banchetto</label>
+      <label><input type="radio" name="quota" value="con carta, una volta" required> Con carta, una volta</label>
+      <label><input type="radio" name="quota" value="con carta, rinnovo automatico annuale"> Con carta, con rinnovo automatico ogni anno</label>
+      <label><input type="radio" name="quota" value="con bonifico"> Con bonifico</label>
     </fieldset>
 
     <h2>Dichiarazioni</h2>
-    <p class="nota">Servono per presentare la domanda. Non hai lo statuto? <a href="mailto:ilsellinospiritato@gmail.com?subject=Richiesta%20statuto">Chiedicelo</a> e leggilo prima di firmare.</p>
-    <label class="spunta"><input type="checkbox" id="statuto" required> <span>Conosco e accetto lo statuto e gli eventuali regolamenti. Mi attengo alle decisioni prese regolarmente dagli organi dell’associazione, anche quando non sono d’accordo.</span></label>
+    <p class="nota">Servono per presentare la domanda. Prima di firmare leggi lo <a href="assets/statuto.pdf" target="_blank">statuto</a> (PDF, 19 pagine).</p>
+    <label class="spunta"><input type="checkbox" id="statuto" required> <span>Ho letto e accetto lo <a href="assets/statuto.pdf" target="_blank">statuto</a> e gli eventuali regolamenti. Mi attengo alle decisioni prese regolarmente dagli organi dell’associazione, anche quando non sono d’accordo.</span></label>
     <label class="spunta"><input type="checkbox" id="informativa" required> <span>Ho letto l’<a href="privacy.html" target="_blank">informativa privacy</a>.</span></label>
 
     <h2>Consensi facoltativi</h2>
@@ -77,6 +77,7 @@
       <li><b>Salvala in PDF o stampala</b>, poi firmala.</li>
       <li><b>Allegala a un’email</b> per ilsellinospiritato@gmail.com. Il messaggio lo prepariamo noi, l’allegato lo aggiungi tu.</li>
       <li id="passo-quota"></li>
+      <li id="passo-bonifico" hidden>Fai il bonifico a Il Sellino Spiritato APS, IBAN <b data-iban>in arrivo</b>, con causale: quota 2027, nome e cognome.</li>
     </ol>
     <p class="azioni">
       <button class="bottone" type="button" id="stampa">Salva o stampa</button>
@@ -85,7 +86,7 @@
       <a class="bottone vuoto" id="paga-ricorrente" data-paga="ricorrente" role="link" aria-disabled="true" hidden>Attiva il rinnovo</a>
       <button class="bottone vuoto" type="button" id="modifica">Correggi i dati</button>
     </p>
-    <p class="nota attesa" id="attesa-paga" hidden>I pagamenti online non sono ancora attivi.</p>
+    <p class="nota attesa" id="attesa-paga" hidden>I pagamenti non sono ancora attivi.</p>
     <p class="nota">Se usi un computer condiviso, chiudi questa pagina quando hai finito: i dati spariscono.</p>
   </div>
   <div class="carta" id="carta">
