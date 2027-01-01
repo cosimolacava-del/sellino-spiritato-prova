@@ -3,7 +3,9 @@ document.querySelector('.dieci').innerHTML = '<i></i>'.repeat(10);
 
 // Il modulo prepara un'email: nessun dato passa dal sito
 const EMAIL = 'ilsellinospiritato@gmail.com';
-document.getElementById('modulo').addEventListener('submit', e => {
+const modulo = document.getElementById('modulo');
+modulo.querySelector('button').disabled = false;
+modulo.addEventListener('submit', e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   const testo = `Ciao,\nsono ${v('nome')}.\nVorrei: ${v('motivo').toLowerCase()}.\n\n${v('messaggio')}`.trim();

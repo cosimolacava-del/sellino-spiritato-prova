@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domanda di ammissione | Il Sellino Spiritato</title>
+<!-- VERSIONE DI PROVA: togliere la riga robots e il riquadro "prova" quando i testi sono approvati -->
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffd91a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="interna">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <a class="marchio" href="index.html"><img src="assets/logo-esteso.svg" alt="Il Sellino Spiritato, pagina iniziale" width="209" height="60"></a>
+  <a class="bottone vuoto piccolo" href="index.html#socio">Torna al sito</a>
+</header>
+<main id="contenuto">
+<section class="foglio" id="compila">
+  <h1>Domanda di ammissione a socio</h1>
+  <p class="prova"><b>Pagina di prova.</b> Le iscrizioni non sono ancora aperte: provala con dati inventati.</p>
+  <p>I dati restano nel tuo browser. Il sito non li riceve e non li salva: alla fine ottieni un foglio da firmare e mandarci tu per email.</p>
+  <form id="domanda" autocomplete="on">
+    <h2>I tuoi dati</h2>
+    <p class="nota">Lo statuto chiede tutti questi dati nella domanda. Per iscriversi da qui bisogna avere almeno 18 anni; se ne hai meno, <a href="mailto:ilsellinospiritato@gmail.com">scrivici</a>.</p>
+    <div class="campi">
+      <p><label for="nome">Nome</label><input id="nome" autocomplete="given-name" maxlength="60" required></p>
+      <p><label for="cognome">Cognome</label><input id="cognome" autocomplete="family-name" maxlength="60" required></p>
+      <p><label for="luogo">Luogo di nascita</label><input id="luogo" maxlength="80" required></p>
+      <p><label for="nascita">Data di nascita</label><input id="nascita" type="date" autocomplete="bday" min="1900-01-01" required></p>
+      <p class="intera"><label for="cf">Codice fiscale</label><input id="cf" maxlength="16" autocapitalize="characters" spellcheck="false" autocomplete="off" required></p>
+      <p class="intera"><label for="via">Via e numero civico</label><input id="via" autocomplete="street-address" maxlength="120" required></p>
+      <p><label for="cap">CAP</label><input id="cap" inputmode="numeric" pattern="[0-9]{5}" title="Cinque cifre" maxlength="5" autocomplete="postal-code" required></p>
+      <p><label for="comune">Comune di residenza</label><input id="comune" autocomplete="address-level2" maxlength="80" required></p>
+      <p><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120" required></p>
+      <p><label for="tel">Telefono</label><input id="tel" type="tel" autocomplete="tel" pattern="[0-9+ ]{6,20}" title="Solo cifre, spazi e +" maxlength="20" required></p>
+    </div>
+
+    <h2>La quota</h2>
+    <fieldset class="scelta colonna">
+      <legend>Come vuoi versare <span data-quota>20 €</span> per il 2027?</legend>
+      <label><input type="radio" name="quota" value="PayPal, una volta" required> Online con PayPal, una volta</label>
+      <label><input type="radio" name="quota" value="PayPal, rinnovo automatico annuale"> Online con PayPal, con rinnovo automatico ogni anno</label>
+      <label><input type="radio" name="quota" value="contanti"> In contanti, a un banchetto</label>
+    </fieldset>
+
+    <h2>Dichiarazioni</h2>
+    <p class="nota">Servono per presentare la domanda. Non hai lo statuto? <a href="mailto:ilsellinospiritato@gmail.com?subject=Richiesta%20statuto">Chiedicelo</a> e leggilo prima di firmare.</p>
+    <label class="spunta"><input type="checkbox" id="statuto" required> <span>Conosco e accetto lo statuto e gli eventuali regolamenti. Mi attengo alle decisioni prese regolarmente dagli organi dell’associazione, anche quando non sono d’accordo.</span></label>
+    <label class="spunta"><input type="checkbox" id="informativa" required> <span>Ho letto l’<a href="privacy.html" target="_blank">informativa privacy</a>.</span></label>
+
+    <h2>Consensi facoltativi</h2>
+    <p class="nota">Scegli liberamente: la domanda vale anche se rispondi no. Puoi cambiare idea quando vuoi scrivendo a ilsellinospiritato@gmail.com.</p>
+    <fieldset class="scelta">
+        <legend>Acconsento a ricevere per email notizie e inviti alle iniziative dell’associazione.</legend>
+        <label><input type="radio" name="notizie" value="Sì" required> Sì</label>
+        <label><input type="radio" name="notizie" value="No"> No</label>
+      </fieldset>
+    <fieldset class="scelta">
+        <legend>Acconsento alla pubblicazione di foto e video in cui sono riconoscibile, ripresi alle iniziative dell’associazione, sul suo sito, sui suoi social e sui suoi materiali stampati.</legend>
+        <label><input type="radio" name="immagini" value="Sì" required> Sì</label>
+        <label><input type="radio" name="immagini" value="No"> No</label>
+      </fieldset>
+    <button class="bottone" type="submit" disabled>Prepara la domanda</button>
+    <noscript><p class="prova">Per compilare la domanda serve JavaScript. In alternativa scrivi a ilsellinospiritato@gmail.com.</p></noscript>
+  </form>
+</section>
+
+<section class="foglio" id="pronta" hidden>
+  <div class="guida">
+    <h1 tabindex="-1" id="titolo-pronta">La domanda è pronta</h1>
+    <p class="prova"><b>Pagina di prova.</b> Non inviare domande vere.</p>
+    <ol class="passi">
+      <li><b>Salvala in PDF o stampala</b>, poi firmala.</li>
+      <li><b>Allegala a un’email</b> per ilsellinospiritato@gmail.com. Il messaggio lo prepariamo noi, l’allegato lo aggiungi tu.</li>
+      <li id="passo-quota"></li>
+    </ol>
+    <p class="azioni">
+      <button class="bottone" type="button" id="stampa">Salva o stampa</button>
+      <button class="bottone vuoto" type="button" id="posta">Prepara l’email</button>
+      <a class="bottone vuoto" id="paga-singolo" data-paga="singolo" role="link" aria-disabled="true" hidden>Paga la quota</a>
+      <a class="bottone vuoto" id="paga-ricorrente" data-paga="ricorrente" role="link" aria-disabled="true" hidden>Attiva il rinnovo</a>
+      <button class="bottone vuoto" type="button" id="modifica">Correggi i dati</button>
+    </p>
+    <p class="nota attesa" id="attesa-paga" hidden>I pagamenti online non sono ancora attivi.</p>
+    <p class="nota">Se usi un computer condiviso, chiudi questa pagina quando hai finito: i dati spariscono.</p>
+  </div>
+  <div class="carta" id="carta">
+    <img src="assets/logo-esteso.svg" alt="Il Sellino Spiritato" width="209" height="60">
+    <p>Il Sellino Spiritato APS, Pavia. Codice fiscale 96081350181</p>
+    <h2>Domanda di ammissione a socio</h2>
+    <p>Al Consiglio Direttivo. Chiedo di essere ammesso/a come socio/a.</p>
+    <dl id="dati"></dl>
+    <p>Dichiaro di conoscere e accettare integralmente lo statuto e gli eventuali regolamenti, e di attenermi, anche se dissenziente, alle deliberazioni legalmente adottate dagli organi associativi.</p>
+    <p>Dichiaro di aver letto l’informativa privacy, versione di gennaio 2027.</p>
+    <h3>Consensi facoltativi</h3>
+    <dl id="consensi"></dl>
+    <p class="firma"><span>Data <b id="oggi"></b></span><span>Firma</span></p>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="assets/logo-negativo.svg" alt="" width="110" height="118">
+  <p>Il Sellino Spiritato APS, Pavia<br>Codice fiscale 96081350181</p>
+  <p><a href="privacy.html">Informativa privacy</a></p>
+</footer>
+<script src="pagamenti.js"></script>
+<script src="iscrizione.js"></script>
+</body>
+</html>
