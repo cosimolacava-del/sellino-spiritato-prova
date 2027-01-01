@@ -67,7 +67,6 @@ form.addEventListener('submit', e => {
   const ricorrente = quota.includes('rinnovo'), online = quota.startsWith('con carta');
   $('paga-singolo').hidden = !online || ricorrente;
   $('paga-ricorrente').hidden = !ricorrente;
-  if ($('attesa-paga')) $('attesa-paga').hidden = false;
   $('passo-quota').textContent = ricorrente ? 'Attiva il rinnovo automatico della quota con la tua carta. Puoi disdirlo quando vuoi.'
     : 'Paga la quota con la tua carta.';
   $('passo-quota').hidden = !online;

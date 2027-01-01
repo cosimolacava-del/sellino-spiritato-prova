@@ -88,6 +88,7 @@ form .bottone{margin-top:14px}
 .quote article:nth-child(2){background:var(--giallo)}
 .importo{font:400 clamp(48px,5.2vw,76px)/1 Anton,Impact,sans-serif;white-space:nowrap}
 .importo small{font:700 17px/1 Archivo,"Segoe UI",Arial,sans-serif}
+.quote .bonifico{grid-column:1/-1;background:var(--giallo)}
 .extra{grid-column:1/-1}
 .passi{margin:0;padding-left:1.3em;display:grid;gap:10px}
 .passi li::marker{font-weight:800}

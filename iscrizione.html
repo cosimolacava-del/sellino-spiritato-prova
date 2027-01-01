@@ -42,9 +42,9 @@
     <h2>La quota</h2>
     <fieldset class="scelta colonna">
       <legend>Come vuoi versare <span data-quota>20 €</span> per il 2027?</legend>
-      <label><input type="radio" name="quota" value="con carta, una volta" required> Con carta, una volta</label>
-      <label><input type="radio" name="quota" value="con carta, rinnovo automatico annuale"> Con carta, con rinnovo automatico ogni anno</label>
-      <label><input type="radio" name="quota" value="con bonifico"> Con bonifico</label>
+      <label data-carta hidden><input type="radio" name="quota" value="con carta, una volta" required> Con carta, una volta</label>
+      <label data-carta hidden><input type="radio" name="quota" value="con carta, rinnovo automatico annuale"> Con carta, con rinnovo automatico ogni anno</label>
+      <label><input type="radio" name="quota" value="con bonifico" checked> Con bonifico. I dati te li diamo alla fine</label>
     </fieldset>
 
     <h2>Dichiarazioni</h2>
@@ -86,7 +86,7 @@
       <a class="bottone vuoto" id="paga-ricorrente" data-paga="ricorrente" role="link" aria-disabled="true" hidden>Attiva il rinnovo</a>
       <button class="bottone vuoto" type="button" id="modifica">Correggi i dati</button>
     </p>
-    <p class="nota attesa" id="attesa-paga" hidden>I pagamenti non sono ancora attivi.</p>
+    <p class="nota attesa" id="attesa-paga">Le iscrizioni non sono ancora aperte: non fare bonifici.</p>
     <p class="nota">Se usi un computer condiviso, chiudi questa pagina quando hai finito: i dati spariscono.</p>
   </div>
   <div class="carta" id="carta">

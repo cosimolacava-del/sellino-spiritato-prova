@@ -6,7 +6,9 @@
 // - donazione:  link di pagamento con importo scelto da chi dona
 // - gestione:   link del portale clienti, per disdire il rinnovo
 // - iban:       IBAN attuale del conto, controllato sull'estratto conto
-// Finche' un valore e' vuoto, il pulsante o la riga corrispondente resta spento.
+// I riquadri della carta restano nascosti finche' non ci sono singolo, ricorrente e gestione.
+// Quando li inserite, riattivate in privacy.html il paragrafo su Stripe.
+// I riquadri "non ancora aperte" (classe attesa) si tolgono a mano quando aprite le iscrizioni.
 const PAGAMENTI = {
   quota: 20,
   singolo: '',
@@ -27,4 +29,5 @@ document.querySelectorAll('[data-paga]').forEach(a => {
 if (PAGAMENTI.iban) document.querySelectorAll('[data-iban]').forEach(e => {
   e.textContent = PAGAMENTI.iban.replace(/\s/g, '').replace(/(.{4})(?=.)/g, '$1 ');
 });
-if (Object.values(PAGAMENTI).every(Boolean)) document.querySelectorAll('.attesa').forEach(e => e.remove());
+if (PAGAMENTI.singolo && PAGAMENTI.ricorrente && PAGAMENTI.gestione)
+  document.querySelectorAll('[data-carta]').forEach(e => { e.hidden = false; });
